@@ -120,6 +120,8 @@ void set_up_properties(properties_t *properties, options_t const &options)
 
     if (options.style.empty()) {
         properties->set_string("style", "");
+    } else if (options.style.find("builtin:") == 0) {
+        properties->set_string("style", options.style);
     } else {
         properties->set_string(
             "style",
