@@ -1450,7 +1450,9 @@ void output_flex_t::init_lua(std::string const &filename,
 
     // Load user config file
     luaX_set_context(lua_state(), this);
-    if (luaL_dofile(lua_state(), filename.c_str())) {
+    if (filename == "builtin:empty") {
+        // nothing, equvalent to an empty lua file
+    } else if (luaL_dofile(lua_state(), filename.c_str())) {
         throw fmt_error("Error loading lua config: {}.",
                         lua_tostring(lua_state(), -1));
     }
