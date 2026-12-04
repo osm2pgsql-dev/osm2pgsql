@@ -13,6 +13,8 @@
 #include "logging.hpp"
 #include "pgsql.hpp"
 
+#include <fmt/compile.h>
+
 #include <cassert>
 #include <cstdlib>
 #include <iterator>
@@ -32,7 +34,7 @@ void db_deleter_by_id_t::delete_rows(std::string const &table,
                    FMT_STRING("DELETE FROM {} WHERE {} IN ("), table, column);
 
     for (auto const id : m_deletables) {
-        format_to(std::back_inserter(sql), FMT_STRING("{},"), id);
+        format_to(std::back_inserter(sql), FMT_COMPILE("{},"), id);
     }
     sql[sql.size() - 1] = ')';
 
@@ -57,7 +59,7 @@ void db_deleter_by_type_and_id_t::delete_rows(std::string const &table,
                        "DELETE FROM {} p USING (VALUES ", table);
 
         for (auto const &item : m_deletables) {
-            fmt::format_to(std::back_inserter(sql), FMT_STRING("('{}',{}),"),
+            fmt::format_to(std::back_inserter(sql), FMT_COMPILE("('{}',{}),"),
                            item.osm_type, item.osm_id);
         }
 
@@ -77,7 +79,7 @@ void db_deleter_by_type_and_id_t::delete_rows(std::string const &table,
                        column);
 
         for (auto const &item : m_deletables) {
-            format_to(std::back_inserter(sql), FMT_STRING("{},"), item.osm_id);
+            format_to(std::back_inserter(sql), FMT_COMPILE("{},"), item.osm_id);
         }
         sql[sql.size() - 1] = ')';
     }
