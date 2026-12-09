@@ -8,6 +8,10 @@ target_compile_features(osm2pgsql_lib PUBLIC cxx_std_17)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
                 "${CMAKE_CURRENT_SOURCE_DIR}/init.lua")
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/init.lua" LUA_INIT_CODE)
+
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+                "${CMAKE_SOURCE_DIR}/flex-config/quick-tables.lua")
+file(READ "${CMAKE_SOURCE_DIR}/flex-config/quick-tables.lua" LUA_QUICK_TABLES_CODE)
 configure_file(lua-init.cpp.in lua-init.cpp @ONLY)
 
 target_sources(osm2pgsql_lib PRIVATE
