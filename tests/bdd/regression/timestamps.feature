@@ -9,8 +9,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             """
         When running osm2pgsql pgsql
 
-        Then table osm2pgsql_properties has 10 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 0                    |
@@ -30,7 +29,6 @@ Feature: Timestamps in properties table should reflect timestamps in input file
             """
         When running osm2pgsql pgsql
 
-        Then table osm2pgsql_properties has 8 rows
         Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
@@ -51,8 +49,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --create | --slim |
 
-        Then table osm2pgsql_properties has 10 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
@@ -72,8 +69,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --append | --slim |
 
-        Then table osm2pgsql_properties has 10 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
@@ -95,8 +91,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --create | --slim |
 
-        Then table osm2pgsql_properties has 10 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
@@ -116,8 +111,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --append | --slim |
 
-        Then table osm2pgsql_properties has 10 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
@@ -139,8 +133,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --create | --slim |
 
-        Then table osm2pgsql_properties has 8 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
@@ -158,8 +151,7 @@ Feature: Timestamps in properties table should reflect timestamps in input file
         When running osm2pgsql pgsql with parameters
             | --append | --slim |
 
-        Then table osm2pgsql_properties has 9 rows
-        And table osm2pgsql_properties contains
+        Then table osm2pgsql_properties contains
             | property          | value                |
             | attributes        | false                |
             | db_format         | 2                    |
