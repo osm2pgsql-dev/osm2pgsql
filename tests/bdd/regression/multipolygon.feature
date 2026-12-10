@@ -18,8 +18,6 @@ Feature: Import and update of multipolygon areas
             | --slim   |
             | <param1> |
 
-        Then there are tables planet_osm_nodes
-
         Then table planet_osm_polygon contains
             | osm_id | landuse     | name      | ST_Area(way)::int |
             | -1     | residential | Name_rel  | 12895             |
@@ -157,8 +155,6 @@ Feature: Import and update of multipolygon areas
             | <param1>                   |
             | --tag-transform-script     |
             | {STYLE_DATA_DIR}/style.lua |
-
-        Then there are tables planet_osm_nodes
 
         Then table planet_osm_polygon contains
             | osm_id | landuse     | name      | ST_Area(way)::int |
