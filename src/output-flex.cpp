@@ -1259,7 +1259,6 @@ void output_flex_t::way_delete(osmid_t osm_id)
 
 void output_flex_t::relation_delete(osmid_t osm_id)
 {
-    select_relation_members(osm_id);
     delete_from_tables(osmium::item_type::relation, osm_id);
 }
 

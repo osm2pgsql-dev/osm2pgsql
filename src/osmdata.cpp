@@ -155,7 +155,7 @@ void osmdata_t::relation(osmium::Relation const &rel)
         return;
     }
 
-    if (m_append && !rel.deleted()) {
+    if (m_append) {
         m_output->select_relation_members(rel.id());
     }
 
