@@ -41,14 +41,14 @@ struct middle_query_t : std::enable_shared_from_this<middle_query_t>
     /**
      * Retrieves node location for the given id.
      */
-    virtual osmium::Location get_node_location(osmid_t id) const = 0;
+    virtual osmium::Location get_node_location(osmid_t id) = 0;
 
     /**
      * Retrieves node locations for the given node list.
      *
      * The locations are saved directly in the input list.
      */
-    virtual size_t nodes_get_list(osmium::WayNodeList *nodes) const = 0;
+    virtual size_t nodes_get_list(osmium::WayNodeList *nodes) = 0;
 
     /**
      * Retrieves a single node from the nodes storage
@@ -59,7 +59,7 @@ struct middle_query_t : std::enable_shared_from_this<middle_query_t>
      *
      * \return true if the node was retrieved
      */
-    virtual bool node_get(osmid_t id, osmium::memory::Buffer *buffer) const = 0;
+    virtual bool node_get(osmid_t id, osmium::memory::Buffer *buffer) = 0;
 
     /**
      * Retrieves a single way from the ways storage
@@ -72,7 +72,7 @@ struct middle_query_t : std::enable_shared_from_this<middle_query_t>
      *
      * \return true if the way was retrieved
      */
-    virtual bool way_get(osmid_t id, osmium::memory::Buffer *buffer) const = 0;
+    virtual bool way_get(osmid_t id, osmium::memory::Buffer *buffer) = 0;
 
     /**
      * Retrieves the members of a relation and stores them in an Osmium
@@ -84,9 +84,9 @@ struct middle_query_t : std::enable_shared_from_this<middle_query_t>
      *
      * \return The number of members we could get.
      */
-    virtual size_t
-    rel_members_get(osmium::Relation const &rel, osmium::memory::Buffer *buffer,
-                    osmium::osm_entity_bits::type types) const = 0;
+    virtual size_t rel_members_get(osmium::Relation const &rel,
+                                   osmium::memory::Buffer *buffer,
+                                   osmium::osm_entity_bits::type types) = 0;
 
     /**
      * Retrieves a single relation from the relation storage
@@ -97,8 +97,7 @@ struct middle_query_t : std::enable_shared_from_this<middle_query_t>
      *
      * \return true if the relation was retrieved
      */
-    virtual bool relation_get(osmid_t id,
-                              osmium::memory::Buffer *buffer) const = 0;
+    virtual bool relation_get(osmid_t id, osmium::memory::Buffer *buffer) = 0;
 };
 
 /**
@@ -162,12 +161,12 @@ public:
 
     virtual void get_node_parents(idlist_t const & /*changed_nodes*/,
                                   idlist_t * /*parent_ways*/,
-                                  idlist_t * /*parent_relations*/) const
+                                  idlist_t * /*parent_relations*/)
     {
     }
 
     virtual void get_way_parents(idlist_t const & /*changed_ways*/,
-                                 idlist_t * /*parent_relations*/) const
+                                 idlist_t * /*parent_relations*/)
     {
     }
 

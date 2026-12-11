@@ -97,7 +97,7 @@ class output_flex_t : public output_t
 {
 public:
     /// Constructor for new objects
-    output_flex_t(std::shared_ptr<middle_query_t> const &mid,
+    output_flex_t(std::shared_ptr<middle_query_t> &mid,
                   std::shared_ptr<thread_pool_t> thread_pool,
                   options_t const &options, properties_t const &properties);
 
@@ -242,9 +242,9 @@ private:
     class way_cache_t
     {
     public:
-        bool init(middle_query_t const &middle, osmid_t id);
+        bool init(middle_query_t &middle, osmid_t id);
         void init(osmium::Way *way);
-        std::size_t add_nodes(middle_query_t const &middle);
+        std::size_t add_nodes(middle_query_t &middle);
         osmium::Way const &get() const noexcept { return *m_way; }
 
     private:
@@ -258,7 +258,7 @@ private:
     class relation_cache_t
     {
     public:
-        bool init(middle_query_t const &middle, osmid_t id);
+        bool init(middle_query_t &middle, osmid_t id);
         void init(osmium::Relation const &relation);
 
         /**
@@ -266,7 +266,7 @@ private:
          *
          * \returns True if at least one member was found, false otherwise
          */
-        bool add_members(middle_query_t const &middle);
+        bool add_members(middle_query_t &middle);
 
         osmium::Relation const &get() const noexcept { return *m_relation; }
 

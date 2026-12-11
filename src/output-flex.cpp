@@ -237,7 +237,7 @@ typename CONTAINER::value_type &get_from_idx_param(lua_State *lua_state,
     return item;
 }
 
-std::size_t get_nodes(middle_query_t const &middle, osmium::Way *way)
+std::size_t get_nodes(middle_query_t &middle, osmium::Way *way)
 {
     constexpr std::size_t MAX_MISSING_NODES = 100;
     static std::size_t count_missing_nodes = 0;
@@ -660,7 +660,7 @@ locator_t &output_flex_t::get_locator_from_param()
                               OSM2PGSQL_LOCATOR_CLASS);
 }
 
-bool output_flex_t::way_cache_t::init(middle_query_t const &middle, osmid_t id)
+bool output_flex_t::way_cache_t::init(middle_query_t &middle, osmid_t id)
 {
     m_buffer.clear();
     m_num_way_nodes = std::numeric_limits<std::size_t>::max();
@@ -680,7 +680,7 @@ void output_flex_t::way_cache_t::init(osmium::Way *way)
     m_way = way;
 }
 
-std::size_t output_flex_t::way_cache_t::add_nodes(middle_query_t const &middle)
+std::size_t output_flex_t::way_cache_t::add_nodes(middle_query_t &middle)
 {
     if (m_num_way_nodes == std::numeric_limits<std::size_t>::max()) {
         m_num_way_nodes = get_nodes(middle, m_way);
@@ -689,7 +689,7 @@ std::size_t output_flex_t::way_cache_t::add_nodes(middle_query_t const &middle)
     return m_num_way_nodes;
 }
 
-bool output_flex_t::relation_cache_t::init(middle_query_t const &middle,
+bool output_flex_t::relation_cache_t::init(middle_query_t &middle,
                                            osmid_t id)
 {
     m_relation_buffer.clear();
@@ -710,7 +710,7 @@ void output_flex_t::relation_cache_t::init(osmium::Relation const &relation)
     m_relation = &relation;
 }
 
-bool output_flex_t::relation_cache_t::add_members(middle_query_t const &middle)
+bool output_flex_t::relation_cache_t::add_members(middle_query_t &middle)
 {
     if (members_buffer().committed() == 0) {
         auto const num_members = middle.rel_members_get(
@@ -1337,7 +1337,7 @@ output_flex_t::clone(std::shared_ptr<middle_query_t> const &mid,
     return std::make_shared<output_flex_t>(this, mid, copy_thread);
 }
 
-output_flex_t::output_flex_t(std::shared_ptr<middle_query_t> const &mid,
+output_flex_t::output_flex_t(std::shared_ptr<middle_query_t> &mid,
                              std::shared_ptr<thread_pool_t> thread_pool,
                              options_t const &options,
                              properties_t const &properties)

@@ -20,7 +20,7 @@
 #include <utility>
 
 std::shared_ptr<output_t>
-output_t::create_output(std::shared_ptr<middle_query_t> const &mid,
+output_t::create_output(std::shared_ptr<middle_query_t> mid,
                         std::shared_ptr<thread_pool_t> thread_pool,
                         options_t const &options,
                         properties_t const &properties)
