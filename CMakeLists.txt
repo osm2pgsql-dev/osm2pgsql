@@ -274,8 +274,14 @@ target_link_libraries(osm2pgsql-expire osm2pgsql_lib ${LIBS})
 #############################################################
 
 message(STATUS "Looking for clang-tidy")
-find_program(CLANG_TIDY
-             NAMES clang-tidy clang-tidy-19 clang-tidy-18 clang-tidy-17 clang-tidy-16 clang-tidy-15)
+SET(CLANG_TIDY_PROGRAMS)
+foreach(_no RANGE 15 50)
+    LIST(APPEND CLANG_TIDY_PROGRAMS "clang-tidy-${_no}")
+endforeach()
+LIST(APPEND CLANG_TIDY_PROGRAMS "clang-tidy")
+LIST(REVERSE CLANG_TIDY_PROGRAMS)
+
+find_program(CLANG_TIDY NAMES ${CLANG_TIDY_PROGRAMS})
 
 if (CLANG_TIDY)
     message(STATUS "Looking for clang-tidy - found ${CLANG_TIDY}")
