@@ -87,7 +87,7 @@ On a Debian or Ubuntu system, this can be done with:
 ```sh
 sudo apt-get install make cmake g++ libboost-dev \
   libexpat1-dev zlib1g-dev libpotrace-dev \
-  libopencv-dev libbz2-dev libpq-dev libproj-dev lua5.3 liblua5.3-dev \
+  libopencv-dev libbz2-dev libpq-dev libproj-dev lua5.4 liblua5.4-dev \
   pandoc nlohmann-json3-dev pyosmium
 ```
 
@@ -113,7 +113,7 @@ On a FreeBSD system, use
 
 ```sh
 pkg install devel/cmake devel/boost-libs textproc/expat2 \
-  databases/postgresql94-client graphics/proj lang/lua52
+  databases/postgresql94-client graphics/proj lang/lua54
 ```
 
 On Alpine, use
@@ -121,7 +121,7 @@ On Alpine, use
 ```sh
 apk --update-cache add cmake make g++ nlohmann-json \
   postgresql-dev boost-dev expat-dev bzip2-dev zlib-dev \
-  libpq proj-dev lua5.3-dev luajit-dev
+  libpq proj-dev lua5.4-dev luajit-dev
 ```
 
 Once dependencies are installed, use CMake to build the Makefiles in a separate
