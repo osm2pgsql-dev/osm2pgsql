@@ -64,20 +64,19 @@ public:
 
     void after_nodes() override;
 
-    osmium::Location get_node_location(osmid_t id) const override;
+    osmium::Location get_node_location(osmid_t id) override;
 
-    std::size_t nodes_get_list(osmium::WayNodeList *nodes) const override;
+    std::size_t nodes_get_list(osmium::WayNodeList *nodes) override;
 
-    bool node_get(osmid_t id, osmium::memory::Buffer *buffer) const override;
+    bool node_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
-    bool way_get(osmid_t id, osmium::memory::Buffer *buffer) const override;
+    bool way_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
     size_t rel_members_get(osmium::Relation const &rel,
                            osmium::memory::Buffer *buffer,
-                           osmium::osm_entity_bits::type types) const override;
+                           osmium::osm_entity_bits::type types) override;
 
-    bool relation_get(osmid_t id,
-                      osmium::memory::Buffer *buffer) const override;
+    bool relation_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
     std::shared_ptr<middle_query_t> get_query_instance() override;
 

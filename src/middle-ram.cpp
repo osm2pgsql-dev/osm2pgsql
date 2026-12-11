@@ -246,12 +246,12 @@ void middle_ram_t::after_nodes()
     }
 }
 
-osmium::Location middle_ram_t::get_node_location(osmid_t id) const
+osmium::Location middle_ram_t::get_node_location(osmid_t id)
 {
     return m_node_locations.get(id);
 }
 
-std::size_t middle_ram_t::nodes_get_list(osmium::WayNodeList *nodes) const
+std::size_t middle_ram_t::nodes_get_list(osmium::WayNodeList *nodes)
 {
     assert(nodes);
 
@@ -278,7 +278,7 @@ std::size_t middle_ram_t::nodes_get_list(osmium::WayNodeList *nodes) const
     return count;
 }
 
-bool middle_ram_t::node_get(osmid_t id, osmium::memory::Buffer *buffer) const
+bool middle_ram_t::node_get(osmid_t id, osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 
@@ -312,7 +312,7 @@ bool middle_ram_t::node_get(osmid_t id, osmium::memory::Buffer *buffer) const
     return false;
 }
 
-bool middle_ram_t::way_get(osmid_t id, osmium::memory::Buffer *buffer) const
+bool middle_ram_t::way_get(osmid_t id, osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 
@@ -322,10 +322,9 @@ bool middle_ram_t::way_get(osmid_t id, osmium::memory::Buffer *buffer) const
     return false;
 }
 
-std::size_t
-middle_ram_t::rel_members_get(osmium::Relation const &rel,
-                              osmium::memory::Buffer *buffer,
-                              osmium::osm_entity_bits::type types) const
+std::size_t middle_ram_t::rel_members_get(osmium::Relation const &rel,
+                                          osmium::memory::Buffer *buffer,
+                                          osmium::osm_entity_bits::type types)
 {
     assert(buffer);
 
@@ -393,8 +392,7 @@ middle_ram_t::rel_members_get(osmium::Relation const &rel,
     return count;
 }
 
-bool middle_ram_t::relation_get(osmid_t id,
-                                osmium::memory::Buffer *buffer) const
+bool middle_ram_t::relation_get(osmid_t id, osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 

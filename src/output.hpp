@@ -33,7 +33,7 @@ class output_t
 public:
     /// Factory method for creating instances of classes derived from output_t.
     static std::shared_ptr<output_t>
-    create_output(std::shared_ptr<middle_query_t> const &mid,
+    create_output(std::shared_ptr<middle_query_t> mid,
                   std::shared_ptr<thread_pool_t> thread_pool,
                   options_t const &options, properties_t const &properties);
 
@@ -128,7 +128,7 @@ protected:
         return *m_thread_pool;
     }
 
-    middle_query_t const &middle() const noexcept
+    middle_query_t &middle() noexcept
     {
         assert(m_mid);
         return *m_mid;

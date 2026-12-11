@@ -213,7 +213,7 @@ public:
 
         // For each thread we create a clone of the output.
         for (std::size_t i = 0; i < thread_count; ++i) {
-            auto const midq = mid->get_query_instance();
+            auto midq = mid->get_query_instance();
             auto copy_thread =
                 std::make_shared<db_copy_thread_t>(connection_params);
             m_clones.push_back(m_output->clone(midq, copy_thread));

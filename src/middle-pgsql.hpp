@@ -56,20 +56,19 @@ public:
         std::shared_ptr<node_persistent_cache_t> persistent_cache,
         middle_pgsql_options const &options);
 
-    osmium::Location get_node_location(osmid_t id) const override;
+    osmium::Location get_node_location(osmid_t id) override;
 
-    size_t nodes_get_list(osmium::WayNodeList *nodes) const override;
+    size_t nodes_get_list(osmium::WayNodeList *nodes) override;
 
-    bool node_get(osmid_t id, osmium::memory::Buffer *buffer) const override;
+    bool node_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
-    bool way_get(osmid_t id, osmium::memory::Buffer *buffer) const override;
+    bool way_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
     size_t rel_members_get(osmium::Relation const &rel,
                            osmium::memory::Buffer *buffer,
-                           osmium::osm_entity_bits::type types) const override;
+                           osmium::osm_entity_bits::type types) override;
 
-    bool relation_get(osmid_t id,
-                      osmium::memory::Buffer *buffer) const override;
+    bool relation_get(osmid_t id, osmium::memory::Buffer *buffer) override;
 
     void prepare(std::string const &stmt, std::string const &sql_cmd) const;
 
@@ -105,10 +104,10 @@ struct middle_pgsql_t : public middle_t
     void after_relations() override;
 
     void get_node_parents(idlist_t const &changed_nodes, idlist_t *parent_ways,
-                          idlist_t *parent_relations) const override;
+                          idlist_t *parent_relations) override;
 
     void get_way_parents(idlist_t const &changed_ways,
-                         idlist_t *parent_relations) const override;
+                         idlist_t *parent_relations) override;
 
     class table_desc_t
     {

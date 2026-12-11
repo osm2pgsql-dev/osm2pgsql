@@ -547,7 +547,7 @@ middle_query_pgsql_t::get_node_location_flatnodes(osmid_t id) const
     return osmium::Location{};
 }
 
-osmium::Location middle_query_pgsql_t::get_node_location(osmid_t id) const
+osmium::Location middle_query_pgsql_t::get_node_location(osmid_t id)
 {
     auto const loc = m_cache->get(id);
     if (loc.valid()) {
@@ -558,7 +558,7 @@ osmium::Location middle_query_pgsql_t::get_node_location(osmid_t id) const
                               : get_node_location_db(id);
 }
 
-size_t middle_query_pgsql_t::nodes_get_list(osmium::WayNodeList *nodes) const
+size_t middle_query_pgsql_t::nodes_get_list(osmium::WayNodeList *nodes)
 {
     return m_persistent_cache ? get_way_node_locations_flatnodes(nodes)
                               : get_way_node_locations_db(nodes);
@@ -580,7 +580,7 @@ void middle_pgsql_t::node_delete(osmid_t osm_id)
 
 void middle_pgsql_t::get_node_parents(idlist_t const &changed_nodes,
                                       idlist_t *parent_ways,
-                                      idlist_t *parent_relations) const
+                                      idlist_t *parent_relations)
 {
     util::timer_t timer;
 
@@ -663,7 +663,7 @@ INSERT INTO osm2pgsql_changed_relations
 }
 
 void middle_pgsql_t::get_way_parents(idlist_t const &changed_ways,
-                                     idlist_t *parent_relations) const
+                                     idlist_t *parent_relations)
 {
     util::timer_t timer;
 
@@ -766,8 +766,7 @@ void build_way(osmid_t id, pg_result_t const &res, int res_num, int offset,
 
 } // anonymous namespace
 
-bool middle_query_pgsql_t::node_get(osmid_t id,
-                                    osmium::memory::Buffer *buffer) const
+bool middle_query_pgsql_t::node_get(osmid_t id, osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 
@@ -800,8 +799,7 @@ bool middle_query_pgsql_t::node_get(osmid_t id,
     return false;
 }
 
-bool middle_query_pgsql_t::way_get(osmid_t id,
-                                   osmium::memory::Buffer *buffer) const
+bool middle_query_pgsql_t::way_get(osmid_t id, osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 
@@ -821,7 +819,7 @@ bool middle_query_pgsql_t::way_get(osmid_t id,
 std::size_t
 middle_query_pgsql_t::rel_members_get(osmium::Relation const &rel,
                                       osmium::memory::Buffer *buffer,
-                                      osmium::osm_entity_bits::type types) const
+                                      osmium::osm_entity_bits::type types)
 {
     assert(buffer);
     assert((types & osmium::osm_entity_bits::relation) == 0);
@@ -900,7 +898,7 @@ void middle_pgsql_t::relation_set(osmium::Relation const &rel)
 }
 
 bool middle_query_pgsql_t::relation_get(osmid_t id,
-                                        osmium::memory::Buffer *buffer) const
+                                        osmium::memory::Buffer *buffer)
 {
     assert(buffer);
 
