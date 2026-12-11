@@ -941,7 +941,7 @@ void output_flex_t::pending_way(osmid_t id)
     expire_geoms_from_cache(true);
 }
 
-void output_flex_t::select_relation_members()
+void output_flex_t::call_lua_select_relation_members()
 {
     if (!m_select_relation_members) {
         return;
@@ -982,7 +982,7 @@ void output_flex_t::select_relation_members(osmid_t id)
         return;
     }
 
-    select_relation_members();
+    call_lua_select_relation_members();
 }
 
 void output_flex_t::process_relation()
@@ -1006,7 +1006,7 @@ void output_flex_t::pending_relation(osmid_t id)
         return;
     }
 
-    select_relation_members();
+    call_lua_select_relation_members();
     delete_from_tables(osmium::item_type::relation, id);
     process_relation();
     expire_geoms_from_cache(true);
@@ -1165,7 +1165,7 @@ void output_flex_t::relation_add(osmium::Relation const &relation)
 
     if (func) {
         m_relation_cache.init(relation);
-        select_relation_members();
+        call_lua_select_relation_members();
         get_mutex_and_call_lua_function(func, relation);
     }
 

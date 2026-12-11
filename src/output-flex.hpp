@@ -177,7 +177,7 @@ public:
     locator_t &get_locator_from_param();
 
 private:
-    void select_relation_members();
+    void call_lua_select_relation_members();
 
     /// Call a Lua function that was "prepared" earlier.
     void call_lua_function(prepared_lua_function_t func);
