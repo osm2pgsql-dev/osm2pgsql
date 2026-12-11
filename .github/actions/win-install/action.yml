@@ -14,6 +14,7 @@ runs:
           lua:x64-windows \
           nlohmann-json:x64-windows \
           proj[core]:x64-windows \
+          protozero:x64-windows \
           zlib:x64-windows
       shell: bash
     - name: Install psycopg and behave
