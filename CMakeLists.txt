@@ -189,7 +189,7 @@ else()
     include_directories(SYSTEM ${LUA_INCLUDE_DIR})
 endif()
 
-find_program(LUA_EXE NAMES lua lua5.4 lua5.3 lua5.2 lua5.1)
+find_program(LUA_EXE NAMES lua lua5.5 lua5.4 lua5.3 lua5.2 lua5.1)
 
 find_package(Boost CONFIG 1.50 REQUIRED)
 include_directories(SYSTEM ${Boost_INCLUDE_DIR})

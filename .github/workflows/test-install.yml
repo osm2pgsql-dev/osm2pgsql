@@ -18,7 +18,7 @@ jobs:
             schema: "myschema"
 
     env:
-      LUA_VERSION: 5.3
+      LUA_VERSION: 5.4
       POSTGRESQL_VERSION: 16
       POSTGIS_VERSION: 3
       BUILD_TYPE: Release
