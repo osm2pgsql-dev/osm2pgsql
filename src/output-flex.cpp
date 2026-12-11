@@ -932,7 +932,7 @@ void output_flex_t::pending_way(osmid_t id)
         return;
     }
 
-    way_delete(id);
+    delete_from_tables(osmium::item_type::way, id);
     auto const &func = m_way_cache.get().tags().empty() ? m_process_untagged_way
                                                         : m_process_way;
     if (func) {
@@ -1217,7 +1217,7 @@ void output_flex_t::node_delete(osmium::Node const &node)
         m_context_node = nullptr;
     }
 
-    node_delete(node.id());
+    delete_from_tables(osmium::item_type::node, node.id());
     expire_geoms_from_cache();
 }
 
@@ -1229,7 +1229,7 @@ void output_flex_t::way_delete(osmium::Way *way)
                                         m_way_cache.get());
     }
 
-    way_delete(way->id());
+    delete_from_tables(osmium::item_type::way, way->id());
     expire_geoms_from_cache();
 }
 
@@ -1240,43 +1240,25 @@ void output_flex_t::relation_delete(osmium::Relation const &rel)
         get_mutex_and_call_lua_function(m_process_deleted_relation, rel);
     }
 
-    relation_delete(rel.id());
+    delete_from_tables(osmium::item_type::relation, rel.id());
     expire_geoms_from_cache();
-}
-
-/* Delete is easy, just remove all traces of this object. We don't need to
- * worry about finding objects that depend on it, since the same diff must
- * contain the change for that also. */
-void output_flex_t::node_delete(osmid_t osm_id)
-{
-    delete_from_tables(osmium::item_type::node, osm_id);
-}
-
-void output_flex_t::way_delete(osmid_t osm_id)
-{
-    delete_from_tables(osmium::item_type::way, osm_id);
-}
-
-void output_flex_t::relation_delete(osmid_t osm_id)
-{
-    delete_from_tables(osmium::item_type::relation, osm_id);
 }
 
 void output_flex_t::node_modify(osmium::Node const &node)
 {
-    node_delete(node.id());
+    delete_from_tables(osmium::item_type::node, node.id());
     node_add(node);
 }
 
 void output_flex_t::way_modify(osmium::Way *way)
 {
-    way_delete(way->id());
+    delete_from_tables(osmium::item_type::way, way->id());
     way_add(way);
 }
 
 void output_flex_t::relation_modify(osmium::Relation const &rel)
 {
-    relation_delete(rel.id());
+    delete_from_tables(osmium::item_type::relation, rel.id());
     relation_add(rel);
 }
 
@@ -1582,7 +1564,7 @@ void output_flex_t::reprocess_marked()
 
         for (osmid_t const id : *m_stage2_node_ids) {
             if (middle().node_get(id, &node_buffer)) {
-                node_delete(id);
+                delete_from_tables(osmium::item_type::node, id);
                 if (m_process_node) {
                     auto const &node = node_buffer.get<osmium::Node>(0);
                     m_context_node = &node;
@@ -1602,7 +1584,7 @@ void output_flex_t::reprocess_marked()
         if (!m_way_cache.init(middle(), id)) {
             continue;
         }
-        way_delete(id);
+        delete_from_tables(osmium::item_type::way, id);
         if (m_process_way) {
             get_mutex_and_call_lua_function(m_process_way, m_way_cache.get());
         }
