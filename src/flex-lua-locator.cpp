@@ -56,7 +56,7 @@ int setup_flex_locator(lua_State *lua_state, std::vector<locator_t> *locators)
 
     create_locator(lua_state, locators);
 
-    void *ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
+    void *const ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
     auto *num = new (ptr) std::size_t{};
     *num = locators->size() - 1;
     luaL_getmetatable(lua_state, OSM2PGSQL_LOCATOR_CLASS);

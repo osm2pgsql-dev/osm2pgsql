@@ -107,7 +107,7 @@ int setup_flex_expire_output(lua_State *lua_state,
 
     create_expire_output(lua_state, default_schema, expire_outputs);
 
-    void *ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
+    void *const ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
     auto *num = new (ptr) std::size_t{};
     *num = expire_outputs->size() - 1;
     luaL_getmetatable(lua_state, OSM2PGSQL_EXPIRE_OUTPUT_CLASS);
