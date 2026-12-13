@@ -20,7 +20,7 @@
 void expire_output_t::add_tiles(
     std::unordered_set<quadkey_t> const &dirty_tiles)
 {
-    std::lock_guard<std::mutex> const guard{*m_tiles_mutex};
+    std::scoped_lock const guard{*m_tiles_mutex};
 
     if (m_overall_tile_limit_reached) {
         return;
@@ -52,13 +52,13 @@ void expire_output_t::add_tiles(
 
 bool expire_output_t::empty() noexcept
 {
-    std::lock_guard<std::mutex> const guard{*m_tiles_mutex};
+    std::scoped_lock const guard{*m_tiles_mutex};
     return m_tiles.empty();
 }
 
 quadkey_list_t expire_output_t::get_tiles()
 {
-    std::lock_guard<std::mutex> const guard{*m_tiles_mutex};
+    std::scoped_lock const guard{*m_tiles_mutex};
     quadkey_list_t tile_list;
 
     tile_list.reserve(m_tiles.size());

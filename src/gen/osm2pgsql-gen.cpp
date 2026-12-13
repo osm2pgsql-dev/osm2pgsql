@@ -257,7 +257,7 @@ void run_tile_gen(std::atomic_flag *error_flag,
         while (true) {
             std::pair<uint32_t, uint32_t> p;
             {
-                std::lock_guard<std::mutex> const guard{*mut};
+                std::scoped_lock const guard{*mut};
                 if (queue->empty()) {
                     master_generalizer->merge_timers(*generalizer);
                     break;
