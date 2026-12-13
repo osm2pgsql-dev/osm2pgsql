@@ -44,11 +44,6 @@ bool operator!=(polygon_t const &a, polygon_t const &b) noexcept
     return visit([](auto const &input) { return input.n_points(); });
 }
 
-std::size_t n_points(geometry_t const &geom)
-{
-    return geom.visit([](auto const &input) { return input.n_points(); });
-}
-
 std::size_t dimension(collection_t const &geom)
 {
     return std::accumulate(geom.cbegin(), geom.cend(), 0ULL,
