@@ -462,7 +462,7 @@ int setup_flex_table(lua_State *lua_state, std::vector<flex_table_t> *tables,
                              append_mode);
     setup_flex_table_indexes(lua_state, &new_table, updatable);
 
-    void *ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
+    void *const ptr = lua_newuserdata(lua_state, sizeof(std::size_t));
     auto *num = new (ptr) std::size_t{};
     *num = tables->size() - 1;
     luaL_getmetatable(lua_state, OSM2PGSQL_TABLE_CLASS);

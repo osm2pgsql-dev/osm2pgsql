@@ -260,7 +260,7 @@ private:
     {
         osmid_t id = 0;
 
-        std::lock_guard<std::mutex> const lock{*mutex};
+        std::scoped_lock const lock{*mutex};
         if (!queue->empty()) {
             id = queue->pop_id();
         }

@@ -911,14 +911,14 @@ void output_flex_t::call_lua_function(prepared_lua_function_t func,
 void output_flex_t::get_mutex_and_call_lua_function(
     prepared_lua_function_t func)
 {
-    std::lock_guard<std::mutex> const guard{lua_mutex};
+    std::scoped_lock const guard{lua_mutex};
     call_lua_function(func);
 }
 
 void output_flex_t::get_mutex_and_call_lua_function(
     prepared_lua_function_t func, osmium::OSMObject const &object)
 {
-    std::lock_guard<std::mutex> const guard{lua_mutex};
+    std::scoped_lock const guard{lua_mutex};
     call_lua_function(func, object);
 }
 
@@ -949,7 +949,7 @@ void output_flex_t::call_lua_select_relation_members()
 
     // We can not use get_mutex_and_call_lua_function() here, because we need
     // the mutex to stick around as long as we are looking at the Lua stack.
-    std::lock_guard<std::mutex> const guard{lua_mutex};
+    std::scoped_lock const guard{lua_mutex};
     call_lua_function(m_select_relation_members, m_relation_cache.get());
 
     // If the function returned nil there is nothing to be marked.
