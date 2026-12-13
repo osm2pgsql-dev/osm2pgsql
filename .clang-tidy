@@ -26,11 +26,13 @@ Checks:
   - '-hicpp-vararg'  # When you need them, you need them
   - '-llvm-include-order'  # Differ from our style guidelines
   - '-llvm-header-guard'  # Differ from our style guidelines
+  - '-llvm-prefer-static-over-anonymous-namespace'  # Don't want that.
   - '-llvmlibc-*'  # Doesn't apply.
   - '-misc-include-cleaner'  # Many instances of this warning, disabled for now. (TODO)
   - '-misc-no-recursion'  # Nothing wrong with recursion.
   - '-modernize-use-nodiscard'  # Doesn't really make the code clearer if it is all littered with [[nodiscard]]. Looks like this warning is more suited for a library than for normal code.
   - '-modernize-use-trailing-return-type'  # We are not that modern.
+  - '-portability-template-virtual-member-function'  # Nothing we can do about this.
   - '-readability-identifier-length'  # Generally not a bad idea, but there are many cases where short names for (local) vars are okay.
   - '-readability-implicit-bool-conversion'  # Readability is a matter of opinion here
   - '-readability-math-missing-parentheses'  # Differ from our style guidelines
