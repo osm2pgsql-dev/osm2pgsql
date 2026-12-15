@@ -74,6 +74,14 @@ bool flex_table_t::has_id_column() const noexcept
            (m_columns[0].type() == table_column_type::id_num);
 }
 
+bool flex_table_t::has_hstore_column() const noexcept
+{
+    return std::any_of(m_columns.cbegin(), m_columns.cend(),
+                       [](flex_table_column_t const &column) {
+                           return column.type() == table_column_type::hstore;
+                       });
+}
+
 bool flex_table_t::matches_type(osmium::item_type type) const noexcept
 {
     // This table takes any type or has no ids -> okay
