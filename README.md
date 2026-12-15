@@ -47,7 +47,6 @@ to configure and build itself.
 
 Required libraries are
 
-* [CLI11](https://github.com/CLIUtils/CLI11)
 * [expat](https://libexpat.github.io/)
 * [proj](https://proj.org/)
 * [bzip2](http://www.bzip.org/)
@@ -66,6 +65,7 @@ The following libraries are included in the `contrib` directory. You can build
 with other versions of those libraries (set the `EXTERNAL_*libname*` CMake
 option to `ON`) but make sure you are using a compatible version:
 
+* [CLI11](https://github.com/CLIUtils/CLI11)
 * [fmt](https://fmt.dev/) (>= 7.1.3)
 * [libosmium](https://osmcode.org/libosmium/) (>= 2.17.0)
 
