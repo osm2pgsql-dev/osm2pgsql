@@ -339,8 +339,8 @@ options_t parse_command_line(int argc, char *argv[])
     app.add_option("-S,--style", options.style)
         ->description("Location of the style file. (Default: '" DEFAULT_STYLE
                       "').")
-        ->type_name("FILE")
-        ->check(CLI::ExistingFile)
+        ->check(CLI::IsMember({"builtin:empty", "builtin:quick-tables"})
+                |CLI::ExistingFile)
         ->group("Output options");
 
     // ----------------------------------------------------------------------

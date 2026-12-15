@@ -28,12 +28,14 @@ void setup_lua_environment(lua_State *lua_state, std::string const &filename,
 
     luaX_add_table_str(lua_state, "version", get_osm2pgsql_short_version());
 
-    std::string dir_path =
-        std::filesystem::path{filename}.parent_path().string();
-    if (!dir_path.empty()) {
-        dir_path += std::filesystem::path::preferred_separator;
+    if (filename.find("builtin:") != 0) {
+        std::string dir_path =
+            std::filesystem::path{filename}.parent_path().string();
+        if (!dir_path.empty()) {
+            dir_path += std::filesystem::path::preferred_separator;
+        }
+        luaX_add_table_str(lua_state, "config_dir", dir_path);
     }
-    luaX_add_table_str(lua_state, "config_dir", dir_path);
 
     luaX_add_table_str(lua_state, "mode", append_mode ? "append" : "create");
 }
