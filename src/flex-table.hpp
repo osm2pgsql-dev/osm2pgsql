@@ -117,6 +117,9 @@ public:
 
     std::size_t num_columns() const noexcept { return m_columns.size(); }
 
+    // Table has at least one hstore column
+    bool has_hstore_column() const noexcept;
+
     std::vector<flex_table_column_t> const &columns() const noexcept
     {
         return m_columns;

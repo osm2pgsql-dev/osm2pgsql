@@ -37,6 +37,7 @@
 #include "util.hpp"
 #include "wkb.hpp"
 
+#include <algorithm>
 #include <cassert>
 #include <cstdlib>
 #include <cstring>
@@ -1264,6 +1265,16 @@ void output_flex_t::relation_modify(osmium::Relation const &rel)
 
 void output_flex_t::start()
 {
+    bool const uses_hstore = std::any_of(
+        m_tables->cbegin(), m_tables->cend(),
+        [](flex_table_t const &table) { return table.has_hstore_column(); });
+
+    if (uses_hstore && !has_extension("hstore")) {
+        log_info("At least one table has an 'hstore' column, enabling 'hstore' "
+                 "extension.");
+        m_db_connection.exec("CREATE EXTENSION IF NOT EXISTS hstore");
+    }
+
     for (auto &table : m_table_connections) {
         if (table.table().with_id_cache()) {
             log_debug("Enable cache for table '{}'.", table.table().name());
