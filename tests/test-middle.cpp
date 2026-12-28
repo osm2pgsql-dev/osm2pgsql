@@ -1327,3 +1327,30 @@ TEMPLATE_TEST_CASE("middle: change nodes in relation", "", options_slim_default,
         check_relation(mid, rel31);
     }
 }
+
+TEST_CASE("middle: error in one postprocessing task does not affect others")
+{
+    options_t options = testing::opt_t().slim(db);
+    options.prefix = "failing";
+
+    auto conn = db.connect();
+
+    // Create a table with the name of the index on the ways table, so that
+    // creating that index will fail.
+    conn.exec("CREATE TABLE failing_ways_nodes_bucket_idx (id int)");
+
+    auto thread_pool = std::make_shared<thread_pool_t>(1U);
+    auto mid = std::make_shared<middle_pgsql_t>(thread_pool, &options);
+    mid->start();
+    mid->after_nodes();
+    mid->after_ways();
+    mid->after_relations();
+    mid->stop();
+    REQUIRE_THROWS_WITH(mid->wait(), Catch::Contains("already exists"));
+
+    // All tasks must have run before wait() returns, regardless of the error.
+    REQUIRE(conn.get_count("pg_catalog.pg_indexes",
+                           "indexname LIKE 'failing_rels_%_idx'") == 2);
+
+    conn.exec("DROP TABLE failing_ways_nodes_bucket_idx");
+}

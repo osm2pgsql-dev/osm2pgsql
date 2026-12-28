@@ -18,6 +18,7 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
+#include <exception>
 #include <initializer_list>
 #include <iterator>
 #include <memory>
@@ -1189,10 +1190,22 @@ void middle_pgsql_t::stop()
 
 void middle_pgsql_t::wait()
 {
+    // Always wait for all tasks, even if one of them failed, because the
+    // tasks access data owned by this object.
+    std::exception_ptr eptr;
     for (auto &table : m_tables) {
-        auto const run_time = table.task_wait();
-        log_info("Done postprocessing on table '{}' in {}", table.name(),
-                 util::human_readable_duration(run_time));
+        try {
+            auto const run_time = table.task_wait();
+            log_info("Done postprocessing on table '{}' in {}", table.name(),
+                     util::human_readable_duration(run_time));
+        } catch (...) {
+            if (!eptr) {
+                eptr = std::current_exception();
+            }
+        }
+    }
+    if (eptr) {
+        std::rethrow_exception(eptr);
     }
 }
 
