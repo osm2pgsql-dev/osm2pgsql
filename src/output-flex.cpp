@@ -1450,7 +1450,17 @@ void output_flex_t::init_lua(std::string const &filename,
 
     // Load user config file
     luaX_set_context(lua_state(), this);
-    if (luaL_dofile(lua_state(), filename.c_str())) {
+    if (filename == "builtin:empty") {
+        // nothing, equvalent to an empty lua file
+    } else if (filename == "builtin:quick-tables") {
+        log_info("Using built-in style quick-tables.");
+        log_info("For more info on built-in styles, see:");
+        log_info("  https://osm2pgsql.org/doc/manual.html#built-in-styles");
+        if (luaL_dostring(lua_state(), lua_quick_tables())) {
+            throw fmt_error("Internal error in Lua setup: {}.",
+                            lua_tostring(lua_state(), -1));
+        }
+    } else if (luaL_dofile(lua_state(), filename.c_str())) {
         throw fmt_error("Error loading lua config: {}.",
                         lua_tostring(lua_state(), -1));
     }

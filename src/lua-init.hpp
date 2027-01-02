@@ -12,4 +12,6 @@
 
 char const *lua_init() noexcept;
 
+char const *lua_quick_tables() noexcept;
+
 #endif // OSM2PGSQL_LUA_INIT_HPP

@@ -4,3 +4,10 @@ char const *lua_init() noexcept
 @LUA_INIT_CODE@
 )MaGiC";
 }
+
+char const *lua_quick_tables() noexcept
+{
+    return R"MaGiC(
+@LUA_QUICK_TABLES_CODE@
+)MaGiC";
+}
