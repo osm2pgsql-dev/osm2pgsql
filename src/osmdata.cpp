@@ -9,6 +9,7 @@
 
 #include <cassert>
 #include <chrono>
+#include <exception>
 #include <functional>
 #include <future>
 #include <memory>
@@ -423,17 +424,39 @@ void osmdata_t::stop()
         m_mid->stop();
     }
 
-    m_output->stop();
+    // From here on tasks are running in the thread pool that access data owned
+    // by the middle and output. So if there is an error anywhere, we still have
+    // to wait for all tasks before the exception is allowed to leave this
+    // function, otherwise the middle and output are destructed while they are
+    // still in use.
+    std::exception_ptr eptr;
+    auto const run_and_keep_error = [&eptr](auto &&func) {
+        try {
+            func();
+        } catch (...) {
+            if (!eptr) {
+                eptr = std::current_exception();
+            }
+        }
+    };
 
-    if (!m_droptemp) {
-        // When keeping middle tables, there is quite a large index created
-        // which is better done after the output tables have been copied.
-        // Note that --disable-parallel-indexing needs to be used to really
-        // force the order.
-        m_mid->stop();
-    }
+    run_and_keep_error([&]() {
+        m_output->stop();
+
+        if (!m_droptemp) {
+            // When keeping middle tables, there is quite a large index created
+            // which is better done after the output tables have been copied.
+            // Note that --disable-parallel-indexing needs to be used to really
+            // force the order.
+            m_mid->stop();
+        }
+    });
 
     // Waiting here for pool to execute all tasks.
-    m_mid->wait();
-    m_output->wait();
+    run_and_keep_error([&]() { m_mid->wait(); });
+    run_and_keep_error([&]() { m_output->wait(); });
+
+    if (eptr) {
+        std::rethrow_exception(eptr);
+    }
 }
